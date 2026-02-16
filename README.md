@@ -1,141 +1,234 @@
-# Email Verification using OTP - PHP Project
+# 🛒 Ecommerce-Vuln — Vulnerable E-Commerce Application (PHP + MySQL)
 
-A complete PHP project for email verification using OTP (One-Time Password) without any framework.
+> A deliberately insecure full-stack shopping platform built for **ethical hacking practice, security research, and OWASP Top 10 learning**.
 
-## Features
+⚠️ **Educational Purpose Only**  
+This project intentionally contains security vulnerabilities.  
+Do NOT deploy on public servers or use real credentials.
 
-- User Registration with Email and Password
-- OTP Generation (6-digit)
-- Email Sending using PHPMailer (SMTP)
-- OTP Verification with Expiry Time (10 minutes)
-- Success Page after Verification
-- Clean Bootstrap UI
+---
 
-## Tech Stack
+## 📖 About The Project
+**ecommerce-vuln** simulates a real-world production shopping website including multiple user roles, order workflow, checkout process and dashboards.
 
-- PHP (No Framework)
-- MySQL Database
-- PHPMailer for SMTP Email Sending
-- Bootstrap 5 for Frontend
+The application is designed to help:
+- Cybersecurity students
+- SOC analysts
+- Bug bounty beginners
+- Web penetration testers
 
-## Project Structure
+learn how vulnerabilities exist in actual business logic rather than simple demo pages.
 
-```
-/project
-├── /config
-│   └── db.php              # Database configuration
-├── /phpmailer               # PHPMailer library
-│   ├── PHPMailer.php
-│   ├── SMTP.php
-│   ├── Exception.php
-│   └── PHPMailerAutoload.php
-├── email_verification_schema.sql  # Database schema
-├── register.php             # Registration page
-├── send_otp.php             # OTP generation and sending
-├── send_otp_mail.php        # OTP generation and sending via email
-├── verify.php               # OTP verification
-└── success.php              # Success page
-```
+Unlike basic labs, this project contains **attack chains** (Account takeover → privilege escalation → data theft → RCE).
 
-## Installation Instructions
+---
 
-### Prerequisites
+## 🧠 What You Can Learn
+- Manual Web Pentesting Methodology
+- Business Logic Exploitation
+- Broken Access Control
+- Authentication Attacks
+- Exploit Chaining
+- Secure Coding Awareness
 
-- XAMPP/WAMP/Laragon installed
-- PHP 7.0 or higher
-- MySQL database
+---
 
-### Setup Steps
+## 🧰 Tech Stack
 
-1. **Clone or Download the Project**
-   - Place all files in your web server directory (e.g., `htdocs/email-verification`)
+| Layer | Technology |
+|------|------|
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Backend | Core PHP |
+| Database | MySQL |
+| Web Server | Apache (XAMPP) |
+| Mail | PHPMailer |
+| Architecture | Multi-Role Web Application |
 
-2. **Import Database Schema**
-   - Open phpMyAdmin
-   - Create a new database named `email_verification_db`
-   - Import the `email_verification_schema.sql` file
+---
 
-3. **Configure Database**
-   - Open `config/db.php`
-   - Update database credentials if needed:
-     ```php
-     define('DB_HOST', 'localhost');
-     define('DB_USER', 'root');
-     define('DB_PASS', '');
-     define('DB_NAME', 'email_verification_db');
-     ```
+## 👥 Application Roles
 
-4. **Setup PHPMailer**
-   - Download PHPMailer library from https://github.com/PHPMailer/PHPMailer
-   - Extract and place all PHPMailer files in the `/phpmailer` directory
+| Role | Description |
+|----|----|
+| Customer | Shopping, cart, checkout, orders |
+| Seller | Manage products & inventory |
+| Admin | Manage users & system |
+| Delivery | Order tracking workflow |
 
-5. **Configure SMTP Settings**
-   - Open `send_otp_mail.php`
-   - Update SMTP settings with your Gmail credentials:
-     ```php
-     $mail->Username   = 'yourgmail@gmail.com';  // Your Gmail address
-     $mail->Password   = 'your Gmail App Password';  // Your Gmail App Password
-     ```
+---
 
-6. **Run the Project**
-   - Start Apache and MySQL services
-   - Navigate to `http://localhost/email-verification/register.php`
+## 📂 Project Structure
 
-## How It Works
+ecommerce-vuln/
+│
+├── config/ # Database configuration
+├── customer/ # Customer panel
+├── seller/ # Seller dashboard
+├── admin/ # Admin dashboard
+├── delivery/ # Delivery panel
+├── uploads/ # User uploaded files
+│
+├── login.php
+├── register.php
+├── cart.php
+├── checkout.php
+├── payment-gateway.php
+├── product-details.php
+├── wishlist.php
+├── search.php
+├── reset-password.php
+│
+├── schema.sql
+├── sample-data.sql
+└── README.md
 
-1. **Registration**
-   - User fills in email and password
-   - Data saved to database with `email_verified = 0`
-   - Redirected to OTP sending page
 
-2. **OTP Generation & Sending**
-   - 6-digit OTP generated
-   - Expiry set to 10 minutes from now
-   - OTP saved to database
-   - Email sent to user's email address using PHPMailer
+---
 
-3. **OTP Verification**
-   - User enters received OTP
-   - System checks OTP against database
-   - Verifies OTP is not expired
-   - If valid, updates `email_verified = 1`
+## ⚙️ Installation (Local Lab Setup)
 
-4. **Success**
-   - User redirected to success page
-   - Email is now verified
+### 1. Install XAMPP
+https://www.apachefriends.org
 
-## Security Notes
+Start:
+- Apache
+- MySQL
 
-- Passwords are hashed using `password_hash()`
-- OTP expires after 10 minutes
-- OTP is cleared after successful verification
-- Prepared statements used to prevent SQL injection
+---
 
-## Customization
+### 2. Clone Repository
+```bash
+git clone https://github.com/kc14042005/ecommerce-vuln.git
+Move project to:
 
-To use with other email providers, modify the SMTP settings in `send_otp_mail.php`:
+C:\xampp\htdocs\ecommerce-vuln
+3. Setup Database
+Open:
 
-```php
-$mail->Host       = 'smtp.yourprovider.com';
-$mail->Port       = 587;  // or 465 for SSL
-$mail->SMTPSecure = 'tls'; // or 'ssl'
-```
+http://localhost/phpmyadmin
+Create database:
 
-## Troubleshooting
+ecommerce_vuln
+Import:
 
-1. **Email Not Sending**
-   - Check SMTP credentials
-   - Ensure "Less Secure Apps" is enabled or use App Password for Gmail
-   - Verify firewall settings
+schema.sql
+sample-data.sql
+4. Configure Connection
+Edit config/db.php
 
-2. **Database Connection Error**
-   - Check database credentials in `config/db.php`
-   - Ensure MySQL service is running
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "ecommerce_vuln";
 
-3. **OTP Expired**
-   - Resend OTP using the resend link
-   - Check system time is correct
+$conn = mysqli_connect($host,$user,$pass,$db);
+5. Run Application
+http://localhost/ecommerce-vuln
+🧪 Included Vulnerabilities
+Authentication
+SQL Injection Login Bypass
 
-## License
+Weak Password Reset
 
-This project is open source and available under the MIT License.
+Username Enumeration
+
+Session Misconfiguration
+
+Authorization
+IDOR (Order & Profile Access)
+
+Privilege Escalation
+
+Admin Panel Bypass
+
+Role Manipulation
+
+Injection
+SQL Injection
+
+Search Injection
+
+Stored Input Injection
+
+Cross-Site Scripting
+Stored XSS (Reviews)
+
+Reflected XSS (Search)
+
+DOM-based XSS
+
+File Upload
+Malicious File Upload
+
+Web Shell Upload
+
+MIME Bypass
+
+Business Logic
+Price Manipulation
+
+Negative Checkout
+
+Order Workflow Abuse
+
+Advanced
+CSRF
+
+Sensitive Data Exposure
+
+Broken Access Control
+
+🎯 Example Attack Scenarios
+Scenario	Attack Chain
+Account Takeover	Reset password brute force
+Become Admin	Modify role parameter
+Free Purchase	Price tampering
+Data Theft	IDOR enumeration
+Remote Code Execution	Upload web shell
+Session Hijacking	Stored XSS
+🛠 Recommended Tools
+Burp Suite Community Edition
+
+OWASP ZAP
+
+sqlmap
+
+ffuf
+
+Postman
+
+⚠️ Legal Disclaimer
+This software is intentionally vulnerable.
+
+You may use it only for:
+
+Localhost practice
+
+Personal labs
+
+Classroom training
+
+You must NOT:
+
+Deploy publicly
+
+Attack real systems
+
+Use real payment details
+
+📚 Educational Objective
+Understanding vulnerabilities in a controlled environment helps developers and security engineers build secure systems in real life.
+
+📜 License
+Educational Use Only — Not for production deployment.
+
+👨‍💻 Author
+Kishan Chauhan
+Cybersecurity Learning Project
+
+
+---
+
+If you want next level (what makes security repos stand out):  
+I can create **WRITEUP.md (step-by-step exploit guide)** — that massively boosts GitHub profile quality.
+::contentReference[oaicite:0]{index=0}
